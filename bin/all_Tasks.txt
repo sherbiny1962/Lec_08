@@ -1,0 +1,74 @@
+5 Dart OOP Practice Projects
+Instructions: Build the following projects using Object-Oriented
+Programming in Dart. 
+You must decide which classes, properties, constructors, and methods are necessary. 
+The goal is to think about the design yourself rather than follow predefined code
+instructions.
+
+Task 1 — Banking System
+Beginner
+Build a banking system that allows customers to manage their
+bank accounts.
+Requirements:
+● Customers should be able to create bank accounts.
+● Each account should maintain its own balance and
+information.
+● Support deposits, withdrawals, and transfers between
+accounts.
+● Prevent invalid transactions and insufficient balances.
+● Manage multiple accounts in the bank.
+● Protect sensitive account data from direct external
+modification.
+
+Task 2 — Library Management System
+Build a library system to manage books, members, and borrowing
+operations.
+Requirements:
+● The library should manage a collection of books.
+● Members should be able to borrow and return books.
+● Track book availability and borrowing information.
+● Prevent borrowing unavailable books.
+● Support searching for books.
+● Track overdue books and calculate late-return fines.
+
+Task 3 — Vehicle Rental System
+Build a vehicle rental system for a company that offers different
+types of vehicles.
+Requirements:
+● Support different vehicle types, such as cars, motorcycles,
+and trucks.
+● Each vehicle type should have common information and
+specific characteristics.
+● Each vehicle type should calculate rental costs differently.
+● Customers should be able to rent and return vehicles.
+● Prevent renting an already rented vehicle.
+● Support additional services such as insurance.
+OOP concepts: Inheritance, abstract classes, polymorphism,
+method overriding, interfaces.
+
+Task 4 — E-Commerce Shopping System
+Build an online shopping system where customers can purchase
+products.
+Requirements:
+● Manage products and their available stock.
+● Customers should be able to create shopping carts.
+● Support adding, removing, and updating products in the cart.
+● Calculate the total price of an order.
+● Support different payment methods.
+● Apply different types of discounts.
+● Update product stock after successful purchases.
+● Handle unsuccessful payments and invalid operations.
+
+General Requirements
+1. Use clean and organized Dart code.
+2. Decide which classes and methods are needed.
+3. Use null safety.
+4. Protect data where necessary.
+5. Validate user operations.
+6. Handle errors properly.
+7. Use separate files when the project becomes larger.
+8. Write a main() function to test your implementation.
+9. Avoid putting all business logic inside main().
+
+Challenge: Try to solve all five projects without following ready-
+made solutions. Think about the design before writing the code.
