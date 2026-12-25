@@ -9,7 +9,7 @@ abstract class Vehicle {
     required this.id,
     required this.brand,
     required this.model,
-    required this.dailyRate,
+    required this.dailyRate
   });
 
   bool get isAvailable => _isAvailable;
@@ -27,6 +27,7 @@ abstract class Vehicle {
     return '[$id] $brand $model ($status) - \$${dailyRate.toStringAsFixed(2)}/day';
   }
 }
+// -----------------------------------------------------------------------------
 
 class Car extends Vehicle {
   final int doors;
@@ -49,9 +50,10 @@ class Car extends Vehicle {
   @override
   String details() => '${super.toString()} | Doors: $doors | Insurance: \$${insurancePerDay.toStringAsFixed(2)}/day';
 }
+// -----------------------------------------------------------------------------
 
 class Motorcycle extends Vehicle {
-  final bool hasSidecar;
+  // final bool hasSidecar;
   final double helmetFee;
 
   Motorcycle({
@@ -59,20 +61,21 @@ class Motorcycle extends Vehicle {
     required super.brand,
     required super.model,
     required super.dailyRate,
-    this.hasSidecar = false,
+    // this.hasSidecar = false,
     this.helmetFee = 10.0,
   });
 
   @override
   double calculateRentalCost(int days) {
-    final sidecarExtra = hasSidecar ? 8.0 * days : 0.0;
-    return (dailyRate * days) + helmetFee + sidecarExtra;
+    // final sidecarExtra = hasSidecar ? 8.0 * days : 0.0;
+    return (dailyRate * days) + helmetFee /*+ sidecarExtra*/;
   }
 
   @override
   String details() =>
-      '${super.toString()} | Sidecar: ${hasSidecar ? "Yes" : "No"} | Helmet fee: \$${helmetFee.toStringAsFixed(2)}';
+      '${super.toString()} | Sidecar: ${1<0 ? "Yes" : "No"} | Helmet fee: \$${helmetFee.toStringAsFixed(2)}';
 }
+// -----------------------------------------------------------------------------
 
 class Truck extends Vehicle {
   final double payloadTons;
@@ -96,6 +99,7 @@ class Truck extends Vehicle {
   String details() =>
       '${super.toString()} | Payload: ${payloadTons}t | Rate: \$${tonnageRatePerDay.toStringAsFixed(2)}/ton/day';
 }
+// -----------------------------------------------------------------------------
 
 class Customer {
   final String id;
@@ -112,6 +116,7 @@ class Customer {
   @override
   String toString() => '$name ($id) - Active rentals: ${_activeVehicleIds.length}';
 }
+// -----------------------------------------------------------------------------
 
 class RentalAgency {
   final List<Vehicle> _vehicles = [];
@@ -119,21 +124,21 @@ class RentalAgency {
 
   void addVehicle(Vehicle vehicle) => _vehicles.add(vehicle);
   void addCustomer(Customer customer) => _customers.add(customer);
-
+// ------------------------------
   Vehicle? _findVehicle(String id) {
     for (final v in _vehicles) {
       if (v.id == id) return v;
     }
     return null;
   }
-
+// ------------------------------
   Customer? _findCustomer(String id) {
     for (final c in _customers) {
       if (c.id == id) return c;
     }
     return null;
   }
-
+// ------------------------------
   void rentVehicle({
     required String customerId,
     required String vehicleId,
@@ -170,7 +175,7 @@ class RentalAgency {
       'for $days day(s). Total: \$${totalCost.toStringAsFixed(2)}',
     );
   }
-
+// ------------------------------
   void returnVehicle({
     required String customerId,
     required String vehicleId,
@@ -192,7 +197,7 @@ class RentalAgency {
     customer.removeRental(vehicleId);
     print('Returned ${vehicle.brand} ${vehicle.model} (${vehicle.id}) from ${customer.name}.');
   }
-
+// ------------------------------
   void printFleet() {
     print('--- Fleet ---');
     for (final v in _vehicles) {
@@ -200,6 +205,7 @@ class RentalAgency {
     }
   }
 }
+// -----------------------------------------------------------------------------
 
 void main() {
   final agency = RentalAgency();
@@ -208,7 +214,7 @@ void main() {
     Car(id: 'C1', brand: 'Toyota', model: 'Corolla', dailyRate: 45, doors: 4),
   );
   agency.addVehicle(
-    Motorcycle(id: 'M1', brand: 'Honda', model: 'CB500F', dailyRate: 30, hasSidecar: false),
+    Motorcycle(id: 'M1', brand: 'Honda', model: 'CB500F', dailyRate: 30/*, hasSidecar: false*/),
   );
   agency.addVehicle(
     Truck(id: 'T1', brand: 'Volvo', model: 'FH16', dailyRate: 110, payloadTons: 12),
@@ -228,3 +234,4 @@ void main() {
   agency.returnVehicle(customerId: 'CU1', vehicleId: 'C1');
   agency.printFleet();
 }
+// -----------------------------------------------------------------------------
