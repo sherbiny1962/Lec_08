@@ -104,15 +104,6 @@ class Customer {
       print('transfer failed: cannot transfer to the same account.');
       return;
     }
-
-    // withdraw from the source account; only deposit if withdrawal succeeds
-    /* print('Initiating transfer of \$${amount.toStringAsFixed(2)} from ${from.accountNumber} to ${to.accountNumber}...');
-    if (from.withdraw(amount)) {
-      to.deposit(amount);
-      print('Transfer complete!');
-    } else {
-      print('Transfer aborted.');
-    } */
   }
 
   void showAccounts() {
