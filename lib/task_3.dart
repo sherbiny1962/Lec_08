@@ -1,3 +1,33 @@
+
+
+void main() {
+  final agency = RentalAgency();
+
+  agency.addVehicle(
+    Car(id: 'C1', brand: 'Toyota', model: 'Corolla', dailyRate: 45, doors: 4),
+  );
+  agency.addVehicle(
+    Motorcycle(id: 'M1', brand: 'Honda', model: 'CB500F', dailyRate: 30),
+  );
+  agency.addVehicle(
+    Truck(id: 'T1', brand: 'Volvo', model: 'FH16', dailyRate: 110, payloadTons: 12),
+  );
+
+  agency.addCustomer(Customer(id: 'CU1', name: 'Sara'));
+
+  agency.printFleet();
+
+  agency.rentVehicle(customerId: 'CU1', vehicleId: 'C1', days: 3);
+  agency.rentVehicle(customerId: 'CU1', vehicleId: 'M1', days: 2);
+  agency.rentVehicle(customerId: 'CU1', vehicleId: 'T1', days: 1);
+
+  // Trying to rent an already-rented vehicle
+  agency.rentVehicle(customerId: 'CU1', vehicleId: 'C1', days: 1);
+
+  agency.returnVehicle(customerId: 'CU1', vehicleId: 'C1');
+  agency.printFleet();
+}
+// ===========================================================================
 abstract class Vehicle {
   final String id;
   final String brand;
@@ -23,11 +53,11 @@ abstract class Vehicle {
 
   @override
   String toString() {
-    final status = _isAvailable ? 'Available' : 'Rented';
+    final status = _isAvailable ? 'available' : 'rented';
     return '[$id] $brand $model ($status) - \$${dailyRate.toStringAsFixed(2)}/day';
   }
 }
-// -----------------------------------------------------------------------------
+// ===========================================================================
 
 class Car extends Vehicle {
   final int doors;
@@ -48,12 +78,11 @@ class Car extends Vehicle {
   }
 
   @override
-  String details() => '${super.toString()} | Doors: $doors | Insurance: \$${insurancePerDay.toStringAsFixed(2)}/day';
+  String details() => '${super.toString()} | doors: $doors | insurance: \$${insurancePerDay.toStringAsFixed(2)}/day';
 }
-// -----------------------------------------------------------------------------
+// ===========================================================================
 
 class Motorcycle extends Vehicle {
-  // final bool hasSidecar;
   final double helmetFee;
 
   Motorcycle({
@@ -61,21 +90,19 @@ class Motorcycle extends Vehicle {
     required super.brand,
     required super.model,
     required super.dailyRate,
-    // this.hasSidecar = false,
     this.helmetFee = 10.0,
   });
 
   @override
   double calculateRentalCost(int days) {
-    // final sidecarExtra = hasSidecar ? 8.0 * days : 0.0;
-    return (dailyRate * days) + helmetFee /*+ sidecarExtra*/;
+    return (dailyRate * days) + helmetFee;
   }
 
   @override
   String details() =>
-      '${super.toString()} | Sidecar: ${1<0 ? "Yes" : "No"} | Helmet fee: \$${helmetFee.toStringAsFixed(2)}';
+      '${super.toString()} | helmet fee: \$${helmetFee.toStringAsFixed(2)}';
 }
-// -----------------------------------------------------------------------------
+// ===========================================================================
 
 class Truck extends Vehicle {
   final double payloadTons;
@@ -97,9 +124,9 @@ class Truck extends Vehicle {
 
   @override
   String details() =>
-      '${super.toString()} | Payload: ${payloadTons}t | Rate: \$${tonnageRatePerDay.toStringAsFixed(2)}/ton/day';
+      '${super.toString()} | payload: ${payloadTons}t | rate: \$${tonnageRatePerDay.toStringAsFixed(2)}/ton/day';
 }
-// -----------------------------------------------------------------------------
+// ===========================================================================
 
 class Customer {
   final String id;
@@ -114,9 +141,9 @@ class Customer {
   void removeRental(String vehicleId) => _activeVehicleIds.remove(vehicleId);
 
   @override
-  String toString() => '$name ($id) - Active rentals: ${_activeVehicleIds.length}';
+  String toString() => '$name ($id) - active rentals: ${_activeVehicleIds.length}';
 }
-// -----------------------------------------------------------------------------
+// ===========================================================================
 
 class RentalAgency {
   final List<Vehicle> _vehicles = [];
@@ -145,24 +172,24 @@ class RentalAgency {
     required int days,
   }) {
     if (days <= 0) {
-      print('Rental days must be greater than 0.');
+      print('rental days must be greater than 0.');
       return;
     }
 
     final customer = _findCustomer(customerId);
     if (customer == null) {
-      print('Customer $customerId not found.');
+      print('customer $customerId not found.');
       return;
     }
 
     final vehicle = _findVehicle(vehicleId);
     if (vehicle == null) {
-      print('Vehicle $vehicleId not found.');
+      print('vehicle $vehicleId not found.');
       return;
     }
 
     if (!vehicle.isAvailable) {
-      print('Vehicle ${vehicle.id} is currently rented.');
+      print('vehicle ${vehicle.id} is currently rented.');
       return;
     }
 
@@ -184,7 +211,7 @@ class RentalAgency {
     final vehicle = _findVehicle(vehicleId);
 
     if (customer == null || vehicle == null) {
-      print('Invalid customer or vehicle ID.');
+      print('invalid customer or vehicle ID.');
       return;
     }
 
@@ -195,7 +222,7 @@ class RentalAgency {
 
     vehicle.markReturned();
     customer.removeRental(vehicleId);
-    print('Returned ${vehicle.brand} ${vehicle.model} (${vehicle.id}) from ${customer.name}.');
+    print('returned ${vehicle.brand} ${vehicle.model} (${vehicle.id}) from ${customer.name}.');
   }
 // ------------------------------
   void printFleet() {
@@ -205,33 +232,4 @@ class RentalAgency {
     }
   }
 }
-// -----------------------------------------------------------------------------
-
-void main() {
-  final agency = RentalAgency();
-
-  agency.addVehicle(
-    Car(id: 'C1', brand: 'Toyota', model: 'Corolla', dailyRate: 45, doors: 4),
-  );
-  agency.addVehicle(
-    Motorcycle(id: 'M1', brand: 'Honda', model: 'CB500F', dailyRate: 30/*, hasSidecar: false*/),
-  );
-  agency.addVehicle(
-    Truck(id: 'T1', brand: 'Volvo', model: 'FH16', dailyRate: 110, payloadTons: 12),
-  );
-
-  agency.addCustomer(Customer(id: 'CU1', name: 'Sara'));
-
-  agency.printFleet();
-
-  agency.rentVehicle(customerId: 'CU1', vehicleId: 'C1', days: 3);
-  agency.rentVehicle(customerId: 'CU1', vehicleId: 'M1', days: 2);
-  agency.rentVehicle(customerId: 'CU1', vehicleId: 'T1', days: 1);
-
-  // Trying to rent an already-rented vehicle
-  agency.rentVehicle(customerId: 'CU1', vehicleId: 'C1', days: 1);
-
-  agency.returnVehicle(customerId: 'CU1', vehicleId: 'C1');
-  agency.printFleet();
-}
-// -----------------------------------------------------------------------------
+// ===========================================================================
